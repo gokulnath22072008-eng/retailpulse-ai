@@ -31,10 +31,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Connect to PostgreSQL (uses Streamlit Cloud Secrets when deployed, local DB otherwise)
-DB_URL = st.secrets.get(
-    "DATABASE_URL",
-    "postgresql+psycopg2://postgres:gokul2008@localhost:5432/supply_chain"
-)
+try:
+    DB_URL = st.secrets["DATABASE_URL"]
+except Exception:
+    DB_URL = "postgresql+psycopg2://postgres:gokul2008@localhost:5432/supply_chain"
+
 engine = create_engine(DB_URL, pool_pre_ping=True)
 
 # =========================
